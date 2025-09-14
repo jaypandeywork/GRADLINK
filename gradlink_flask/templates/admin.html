@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <title>Admin - {{ project }}</title>
+  <link rel='stylesheet' href='/static/style.css'>
+</head>
+<body>
+  <header class='head'><div class='container'><h1>{{ project }} <small>by {{ team }}</small></h1>
+  <nav><a href='/'>Home</a> | <a href='/admin'>Admin</a></nav></div></header>
+  <div class='container card'>
+    <h2>Institution Dashboard</h2>
+    <div class='kpi'>
+      <div class='kcard'><h3 id='countAlumni'>0</h3><div>Alumni</div></div>
+      <div class='kcard'><h3 id='countEvents'>0</h3><div>Events</div></div>
+      <div class='kcard'><h3 id='countMentors'>0</h3><div>Mentors (est.)</div></div>
+    </div>
+    <div style='display:flex;gap:16px;margin-top:16px;'>
+      <div style='flex:1;'>
+        <h3>Create Event</h3>
+        <input id='title' placeholder='Event Title' /><br/>
+        <input id='date' type='date' /><br/>
+        <button id='createEv'>Create Event</button>
+        <h4>Upcoming Events</h4>
+        <ul id='events'></ul>
+      </div>
+      <div style='flex:1;'>
+        <h3>Alumni List</h3>
+        <ul id='alist'></ul>
+      </div>
+    </div>
+  </div>
+  <script>
+    async function refresh(){
+      const al = await (await fetch('/api/alumni')).json();
+      document.getElementById('countAlumni').innerText = al.length;
+      document.getElementById('alist').innerHTML = al.map(a=>'<li><strong>'+a.name+'</strong> ('+a.batch+') - '+(a.company||'')+'</li>').join('');
+      const ev = await (await fetch('/api/events')).json();
+      document.getElementById('countEvents').innerText = ev.length;
+      document.getElementById('events').innerHTML = ev.map(e=>'<li><strong>'+e.title+'</strong> - '+e.date+'</li>').join('');
+      document.getElementById('countMentors').innerText = Math.round(al.length * 0.3);
+    }
+    document.getElementById('createEv').onclick = async ()=>{
+      const title = document.getElementById('title').value; const date = document.getElementById('date').value;
+      if(!title||!date) return alert('enter title and date');
+      await fetch('/api/events', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({title,date})});
+      document.getElementById('title').value=''; document.getElementById('date').value=''; refresh();
+    };
+    refresh();
+  </script>
+</body>
+</html>

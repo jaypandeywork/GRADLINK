@@ -1,0 +1,14 @@
+body{font-family:Arial,Helvetica,sans-serif;background:#f6f8fb;margin:0}
+.container{max-width:980px;margin:20px auto;padding:16px}
+.head{background:#264653;color:white;padding:12px 0}
+.head .container h1{margin:0;font-size:20px}
+.head nav{margin-top:6px}
+.head a{color:white;text-decoration:none;margin-right:10px;font-weight:bold}
+.card{background:white;border-radius:8px;padding:16px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.tiny{font-size:13px;color:#666}
+.kpi{display:flex;gap:12px}
+.kcard{flex:1;background:#fff;border-radius:8px;padding:12px;border:1px solid #eef3ff;text-align:center}
+input,button{padding:8px;margin-top:8px;border-radius:6px;border:1px solid #ddd}
+button{background:#2a9d8f;color:white;border:none;cursor:pointer}
+ul{list-style:none;padding:0}
+li{padding:8px 0;border-bottom:1px dashed #eee}
